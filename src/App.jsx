@@ -1,5 +1,14 @@
+import Navigation from "./components/Navigation";
+
 function App() {
-  return <h1 class="text-3xl font-bold underline">Hello world!</h1>;
+  return (
+    <>
+      <Navigation />
+      <main className="h-screen">
+        <h1 class="text-3xl font-bold underline">Hello world!</h1>
+      </main>
+    </>
+  );
 }
 
 export default App;
