@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function Navigation({ listItem }) {
   return (
     <nav className="flex justify-between bg-orange-200">
@@ -5,7 +7,7 @@ export default function Navigation({ listItem }) {
       <ul className="flex flex-row gap-8 p-5">
         {listItem.map((item) => (
           <li className="hover:text-orange-500" key={item.id}>
-            <a href={item.url}>{item.name}</a>
+            <Link to={item.url}>{item.name}</Link>
           </li>
         ))}
       </ul>

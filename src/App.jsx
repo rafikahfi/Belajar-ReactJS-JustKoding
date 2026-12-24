@@ -1,5 +1,6 @@
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
+import { Outlet } from "react-router-dom";
 
 export default function App() {
   const listItem = [
@@ -29,7 +30,7 @@ export default function App() {
     <>
       <Navigation listItem={listItem} />
       <main className="h-screen">
-        <h1 className="text-3xl font-bold underline">Hello world!</h1>
+        <Outlet />
       </main>
       <Footer />
     </>
