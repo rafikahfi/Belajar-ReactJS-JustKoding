@@ -1,4 +1,5 @@
 import Navigation from "./components/Navigation";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -7,6 +8,7 @@ function App() {
       <main className="h-screen">
         <h1 class="text-3xl font-bold underline">Hello world!</h1>
       </main>
+      <Footer />
     </>
   );
 }
