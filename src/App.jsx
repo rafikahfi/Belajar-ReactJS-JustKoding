@@ -29,7 +29,7 @@ export default function App() {
   return (
     <>
       <Navigation listItem={listItem} />
-      <main className="h-screen">
+      <main className="max-w-6xl h-screen mx-auto my-10 p-20 bg-slate-50">
         <Outlet />
       </main>
       <Footer />

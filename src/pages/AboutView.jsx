@@ -1,3 +1,9 @@
+import TitleHeader from "../components/TitleHeader";
+
 export default function AboutView() {
-  return <h1>Halaman About</h1>;
+  return (
+    <>
+      <TitleHeader title="About" />
+    </>
+  );
 }

@@ -1,3 +1,8 @@
+import TitleHeader from "../components/TitleHeader";
 export default function HomeView() {
-  return <h1>Halaman Home</h1>;
+  return (
+    <>
+      <TitleHeader title="Home" />
+    </>
+  );
 }

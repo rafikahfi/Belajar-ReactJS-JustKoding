@@ -1,3 +1,9 @@
+import TitleHeader from "../components/TitleHeader";
+
 export default function TodoView() {
-  return <h1>Halaman Todo</h1>;
+  return (
+    <>
+      <TitleHeader title="Todo" />
+    </>
+  );
 }

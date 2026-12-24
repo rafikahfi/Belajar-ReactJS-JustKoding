@@ -1,3 +1,9 @@
+import TitleHeader from "../components/TitleHeader";
+
 export default function ContactView() {
-  return <h1>Halaman Contact</h1>;
+  return (
+    <>
+      <TitleHeader title="Contact" />
+    </>
+  );
 }
