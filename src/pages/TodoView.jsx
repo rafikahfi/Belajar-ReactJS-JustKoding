@@ -1,6 +1,27 @@
+import { useState } from "react";
 import TitleHeader from "../components/TitleHeader";
 
 export default function TodoView() {
+  const [todoList, setTodoList] = useState([
+    {
+      id: 1,
+      title: "Bangun Tidur",
+      body: "Salat Subuh",
+      isComplete: true,
+    },
+    {
+      id: 2,
+      title: "Olahraga",
+      body: "Lari dekat rumah",
+      isComplete: false,
+    },
+    {
+      id: 3,
+      title: "Nyari Gawe dan Belajar",
+      body: "Ngoding",
+      isComplete: false,
+    },
+  ]);
   return (
     <>
       <TitleHeader title="Todo" />
@@ -47,24 +68,32 @@ export default function TodoView() {
                 <th scope="col" className="px-6 py-3">
                   Body
                 </th>
+                <th scope="col" className="px-6 py-3">
+                  Status
+                </th>
+                <th scope="col" className="px-6 py-3">
+                  Action
+                </th>
               </tr>
             </thead>
             <tbody className="bg-orange-50 text-center">
-              <tr>
-                <td className="px-6 py-3">1</td>
-                <td className="px-6 py-3">Bangun Tidur</td>
-                <td className="px-6 py-3">Salat Subuh</td>
-              </tr>
-              <tr>
-                <td className="px-6 py-3">2</td>
-                <td className="px-6 py-3">Olahraga</td>
-                <td className="px-6 py-3">Lari di Dekat Rumah</td>
-              </tr>
-              <tr>
-                <td className="px-6 py-3">3</td>
-                <td className="px-6 py-3">Nyari Gawe dan Belajar</td>
-                <td className="px-6 py-3">Ngoding</td>
-              </tr>
+              {todoList.map((todo) => (
+                <tr>
+                  <td className="px-6 py-3">{todo.id}</td>
+                  <td className="px-6 py-3">{todo.title}</td>
+                  <td className="px-6 py-3">{todo.body}</td>
+                  <td className="px-6 py-3">{todo.isComplete ? "✅" : "❌"}</td>
+                  <td>
+                    {todo.isComplete ? (
+                      <span>✅</span>
+                    ) : (
+                      <button className="font-bold border rounded-lg p-3 bg-green-200 hover:bg-green-600 cursor-pointer">
+                        Success
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
