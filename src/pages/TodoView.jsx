@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TitleHeader from "../components/TitleHeader";
 
 export default function TodoView() {
@@ -10,6 +10,10 @@ export default function TodoView() {
 
   const inputBody = (e) => {
     setBody(e.target.value);
+  };
+
+  const changeStatus = (id) => {
+    setTodoList((itemTodo) => itemTodo.map((data) => (data.id === id ? { ...data, isComplete: true } : data)));
   };
 
   const handleSubmit = (e) => {
@@ -48,6 +52,10 @@ export default function TodoView() {
       isComplete: false,
     },
   ]);
+
+  useEffect(() => {
+    console.log("Todo Updated:", todoList);
+  }, [todoList]);
   return (
     <>
       <TitleHeader title="Todo" />
@@ -125,7 +133,10 @@ export default function TodoView() {
                     {todo.isComplete ? (
                       <span>✅</span>
                     ) : (
-                      <button className="font-bold border rounded-lg p-3 bg-green-200 hover:bg-green-600 cursor-pointer">
+                      <button
+                        onClick={() => changeStatus(todo.id)}
+                        className="font-bold border rounded-lg p-3 bg-green-200 hover:bg-green-600 cursor-pointer"
+                      >
                         Success
                       </button>
                     )}
