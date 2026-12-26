@@ -2,6 +2,32 @@ import { useState } from "react";
 import TitleHeader from "../components/TitleHeader";
 
 export default function TodoView() {
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const inputTitle = (e) => {
+    setTitle(e.target.value);
+  };
+
+  const inputBody = (e) => {
+    setBody(e.target.value);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    let todoArray = todoList.length;
+    setTodoList([
+      ...todoList,
+      {
+        id: todoArray + 1,
+        title,
+        body,
+        isComplete: false,
+      },
+    ]);
+    setTitle("");
+    setBody("");
+  };
+
   const [todoList, setTodoList] = useState([
     {
       id: 1,
@@ -29,18 +55,30 @@ export default function TodoView() {
         {/* Tambah Form Todo */}
         <div className="border border-gray-300 p-3 rounded-2xl">
           <h2 className="text-2xl text-center font-semibold my-3">Tambah Todo</h2>
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className="mb-6">
               <label htmlFor="title" className="block mb-2 font-medium">
                 Title
               </label>
-              <input id="title" type="text" className="w-full block p-2 bg-gray-50 border border-gray-300 rounded-lg" />
+              <input
+                id="title"
+                type="text"
+                className="w-full block p-2 bg-gray-50 border border-gray-300 rounded-lg"
+                onChange={inputTitle}
+                value={title}
+              />
             </div>
             <div className="mb-6">
               <label htmlFor="body" className="block mb-2 font-medium">
                 Body
               </label>
-              <input id="body" type="text" className="w-full block p-2 bg-gray-50 border border-gray-300 rounded-lg" />
+              <input
+                id="body"
+                type="text"
+                className="w-full block p-2 bg-gray-50 border border-gray-300 rounded-lg"
+                onChange={inputBody}
+                value={body}
+              />
             </div>
             <div className="mb-6">
               <button
@@ -78,7 +116,7 @@ export default function TodoView() {
             </thead>
             <tbody className="bg-orange-50 text-center">
               {todoList.map((todo) => (
-                <tr>
+                <tr key={todo.id}>
                   <td className="px-6 py-3">{todo.id}</td>
                   <td className="px-6 py-3">{todo.title}</td>
                   <td className="px-6 py-3">{todo.body}</td>
