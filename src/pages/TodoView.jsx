@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import TitleHeader from "../components/TitleHeader";
+import { TodoContext } from "../context/TodoContext";
 
 export default function TodoView() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+
+  const { todoList, addTodo, changeStatusTodo } = useContext(TodoContext);
+
   const inputTitle = (e) => {
     setTitle(e.target.value);
   };
@@ -13,49 +17,18 @@ export default function TodoView() {
   };
 
   const changeStatus = (id) => {
-    setTodoList((itemTodo) => itemTodo.map((data) => (data.id === id ? { ...data, isComplete: true } : data)));
+    changeStatusTodo(id);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    let todoArray = todoList.length;
-    setTodoList([
-      ...todoList,
-      {
-        id: todoArray + 1,
-        title,
-        body,
-        isComplete: false,
-      },
-    ]);
-    setTitle("");
-    setBody("");
+    addTodo(title, body);
   };
-
-  const [todoList, setTodoList] = useState([
-    {
-      id: 1,
-      title: "Bangun Tidur",
-      body: "Salat Subuh",
-      isComplete: true,
-    },
-    {
-      id: 2,
-      title: "Olahraga",
-      body: "Lari dekat rumah",
-      isComplete: false,
-    },
-    {
-      id: 3,
-      title: "Nyari Gawe dan Belajar",
-      body: "Ngoding",
-      isComplete: false,
-    },
-  ]);
 
   useEffect(() => {
     console.log("Todo Updated:", todoList);
   }, [todoList]);
+
   return (
     <>
       <TitleHeader title="Todo" />

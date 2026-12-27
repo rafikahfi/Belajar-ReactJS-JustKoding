@@ -6,6 +6,7 @@ import HomeView from "./pages/HomeView.jsx";
 import AboutView from "./pages/AboutView.jsx";
 import ContactView from "./pages/ContactView.jsx";
 import TodoView from "./pages/TodoView.jsx";
+import { TodoProvider } from "./context/TodoContext.jsx";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -18,4 +19,8 @@ const router = createBrowserRouter(
   ),
 );
 
-createRoot(document.getElementById("root")).render(<RouterProvider router={router} />);
+createRoot(document.getElementById("root")).render(
+  <TodoProvider>
+    <RouterProvider router={router} />
+  </TodoProvider>,
+);
