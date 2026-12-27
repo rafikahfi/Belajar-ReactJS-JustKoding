@@ -25,18 +25,17 @@ export const TodoProvider = ({ children }) => {
   ]);
 
   const addTodo = (title, body) => {
-    let todoArray = todoList.length;
-    setTodoList([
-      ...todoList,
+    const nextId = todoList.length > 0 ? Math.max(...todoList.map((todo) => todo.id)) + 1 : 1;
+
+    setTodoList((prevTodos) => [
+      ...prevTodos,
       {
-        id: todoArray + 1,
-        title,
-        body,
+        id: nextId,
+        title: title.trim(),
+        body: body.trim(),
         isComplete: false,
       },
     ]);
-    setTitle("");
-    setBody("");
   };
 
   const changeStatusTodo = (id) => {

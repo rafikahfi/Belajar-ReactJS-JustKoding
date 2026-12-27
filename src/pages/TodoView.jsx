@@ -22,7 +22,11 @@ export default function TodoView() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!title.trim() || !body.trim()) return;
+
     addTodo(title, body);
+    setTitle("");
+    setBody("");
   };
 
   useEffect(() => {
